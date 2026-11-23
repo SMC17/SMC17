@@ -3,10 +3,10 @@
   "passed": 392
  },
  "agentfork": {
-  "passed": 6
+  "passed": 7
  },
  "attestinfer": {
-  "passed": 3
+  "passed": 8
  },
  "carreir": {
   "passed": 54
@@ -59,7 +59,7 @@
   "passed": 18
  },
  "physkernel": {
-  "passed": 5
+  "passed": 8
  },
  "proof-gate-zig": {
   "passed": 6
@@ -75,7 +75,7 @@
  },
  "sovereign-edge": {},
  "specdecode": {
-  "passed": 6
+  "passed": 7
  },
  "stax-cert": {},
  "stemmer-zig": {
@@ -85,7 +85,7 @@
   "passed": 262
  },
  "swarmbus": {
-  "passed": 4
+  "passed": 8
  },
  "tableformat-zig": {
   "passed": 52
