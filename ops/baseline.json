@@ -30,7 +30,7 @@
   "passed": 76
  },
  "finance-segway": {
-  "cells_needing_work": 3532,
+  "cells_needing_work": 3052,
   "formula_computed_pct": 67.32,
   "fully_accounted": 4,
   "mean_accounted_pct": 33.9,
