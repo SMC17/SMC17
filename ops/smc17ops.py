@@ -95,8 +95,12 @@ def parse_tests(text: str) -> dict:
         if re.search(r"\d+ (passed|failed)", line) and " in " in line and "tests passed" not in line:
             for n, k in re.findall(r"(\d+) (passed|failed|skipped)", line):
                 out[k] += int(n)
-    for m in re.finditer(r"Ran (\d+) tests?.*?\n\s*\n?(OK|FAILED \((?:failures|errors)=(\d+)\))", text, re.S):  # unittest
-        failed = int(m.group(3) or 0); out["passed"] += int(m.group(1)) - failed; out["failed"] += failed
+    for m in re.finditer(r"Ran (\d+) tests?.*?\n\s*\n?(OK|FAILED)(?: \(([^)]*)\))?", text, re.S):  # unittest
+        # "OK", "OK (skipped=3)", "FAILED (failures=2, errors=3, skipped=1)": every key may appear.
+        kv = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", m.group(3) or "")}
+        failed = kv.get("failures", 0) + kv.get("errors", 0) + kv.get("unexpected_successes", 0)
+        skipped = kv.get("skipped", 0) + kv.get("expected_failures", 0)
+        out["passed"] += int(m.group(1)) - failed - skipped; out["failed"] += failed; out["skipped"] += skipped
     for m in re.finditer(r"^=== (\d+) passed, (\d+) failed ===$", text, re.M):  # mccarthy bin/test, one line per suite
         out["passed"] += int(m.group(1)); out["failed"] += int(m.group(2))
     return out
