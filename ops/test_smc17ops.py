@@ -60,5 +60,16 @@ class Infra(unittest.TestCase):
         self.assertIsNone(regressions(latest, {"r": {"passed": 8}})["r"])
 
 
+
+class UnittestSummary(unittest.TestCase):
+    def test_combined_failure_keys(self):
+        # finance-segway, 2026-12-09: 705 tests with failures and errors was recorded as 0/0.
+        t = "....\n" + "-" * 70 + "\nRan 705 tests in 196.372s\n\nFAILED (failures=2, errors=3)\n"
+        self.assertEqual(parse_tests(t), {"passed": 700, "failed": 5, "skipped": 0})
+        self.assertEqual(parse_tests("Ran 10 tests in 0.1s\n\nOK (skipped=3)\n"), {"passed": 7, "failed": 0, "skipped": 3})
+        self.assertEqual(parse_tests("Ran 4 tests in 0.1s\n\nFAILED (errors=1, skipped=1)\n"), {"passed": 2, "failed": 1, "skipped": 1})
+        self.assertEqual(parse_tests("Ran 3 tests in 0.0s\n\nOK\n"), {"passed": 3, "failed": 0, "skipped": 0})
+
 if __name__ == "__main__":
     unittest.main()
+
