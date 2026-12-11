@@ -9,7 +9,7 @@
   "passed": 8
  },
  "carreir": {
-  "passed": 54
+  "passed": 60
  },
  "cfr-solver-zig": {
   "passed": 9
@@ -34,11 +34,11 @@
   "formula_computed_pct": 67.32,
   "fully_accounted": 4,
   "mean_accounted_pct": 33.9,
-  "passed": 604,
+  "passed": 702,
   "placeholders": 1145
  },
  "formal-counterex-zig": {
-  "passed": 5
+  "passed": 6
  },
  "jevy": {
   "passed": 347
