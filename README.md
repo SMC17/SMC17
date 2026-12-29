@@ -1,26 +1,31 @@
 # Sean Collins
 
-Systems programmer. Zero-allocation **Zig** cores, **Elixir/OTP** shells, machine-checked claims.
+I write systems code, mostly in **Zig**, with **Elixir/OTP** around it where something has to stay up. The habit that ties it together: a result should come with a way to check it.
 
-Every number on this profile re-runs. Each project's README says how to run its checks.
+## Start with one of these
 
-## Featured work
-
-| Repo | What it is | The proof |
+| Project | The problem | How it checks itself |
 | --- | --- | --- |
-| [MarketDataSimulator](https://github.com/SMC17/MarketDataSimulator) | Deterministic exchange core and market-data recovery lab (.NET 10) | Price-time priority, exact replay, wire integrity as falsifiable invariants; self-serve labs in `docs/` |
-| [jevy](https://github.com/SMC17/jevy) | Options market-making lab: Zig hot path, Python research layer | Simulation and paper only; no live brokers or venue keys; limits documented in the README |
-| [zkdb-elixir](https://github.com/SMC17/zkdb-elixir) | Elixir/OTP bindings for the zkdb time-series engine via Erlang NIF | 8/8 ExUnit from a fresh clone; Zig data plane, Elixir control plane |
-| [faiss-zig](https://github.com/SMC17/faiss-zig) | Pure-Zig vector search: Flat, HNSW, IVFFlat, IVFPQ | v0.7, four index families, per-index benchmarks in-repo |
-| [strip](https://github.com/SMC17/strip) | Evidence-bearing aerospace computation substrate | US76 atmosphere + 6-DOF kernel; every result carries model, units, validity envelope and proof |
-| [cfr-solver-zig](https://github.com/SMC17/cfr-solver-zig) | Counterfactual-regret trainer for Kuhn poker, in Zig | An independent Python verifier checks the exact value (-1/18) and both best responses with fractions; the trained policy must stay under 0.01 NashConv |
+| [zig-h3](https://github.com/SMC17/zig-h3) | Uber's H3 hexagonal grid from Zig | Wrapper over `libh3` v4.1.0, with a second pure-Zig path tested against it. `zig build test`: 211/211 |
+| [zkdb](https://github.com/SMC17/zkdb) | A small columnar time-series database with q-style verbs and asof joins | `zig build test demo`: 50/50, then writes a column, reopens it and sums it |
+| [faiss-zig](https://github.com/SMC17/faiss-zig) | Vector search in plain Zig: Flat, HNSW, IVFFlat, IVFPQ | `zig build test`: 76/76, including SIMD against scalar |
+| [cfr-solver-zig](https://github.com/SMC17/cfr-solver-zig) | Solving Kuhn poker by counterfactual regret | A separate Python script scores the policy exactly with fractions (game value -1/18) |
+
+Counts are from Linux x86_64, Zig 0.16.0, on December 29, 2026.
+
+## Also building
+
+| Project | What it is |
+| --- | --- |
+| [MarketDataSimulator](https://github.com/SMC17/MarketDataSimulator) | A teaching exchange in .NET: price-time priority, snapshot and incremental market data, replay |
+| [jevy](https://github.com/SMC17/jevy) | Options market-making lab in Zig with a Python research layer. Simulation and paper only |
+| [zkdb-elixir](https://github.com/SMC17/zkdb-elixir) | zkdb from Elixir, through an Erlang NIF |
+| [strip](https://github.com/SMC17/strip) | Aerospace computations that carry their model, units and validity range with each result |
 
 ## Upstream
 
-- [uber/h3#1303](https://github.com/uber/h3/pull/1303): docs: add the Zig binding to community bindings (open). The binding: [zig-h3](https://github.com/SMC17/zig-h3), all 70 H3 v4 functions, cross-validated against `libh3` v4.1.0.
+[uber/h3#1303](https://github.com/uber/h3/pull/1303) adds the Zig binding to H3's community bindings list (open).
 
-## The rule
+---
 
-No claim without an oracle. No oracle without a mutation check. No merge without all three. If a number here ever fails to reproduce, that is a bug. File it.
-
-[Writing](https://sunlitmoon.online) · [LinkedIn](https://www.linkedin.com/in/sean-collins17)
+[Sunlit Moon](https://sunlitmoon.online) · [LinkedIn](https://www.linkedin.com/in/sean-collins17)
