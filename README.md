@@ -1,4 +1,4 @@
-# Sean Collins
+# SMC17
 
 Systems programmer. Zero-allocation **Zig** cores, **Elixir/OTP** shells, machine-checked claims.
 
@@ -22,5 +22,3 @@ Every number on this profile re-runs. Each project's README says how to run its 
 ## The rule
 
 No claim without an oracle. No oracle without a mutation check. No merge without all three. If a number here ever fails to reproduce, that is a bug. File it.
-
-[Writing](https://sunlitmoon.online) · [LinkedIn](https://www.linkedin.com/in/sean-collins17)
