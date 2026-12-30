@@ -2,7 +2,7 @@
 
 Systems programmer. Zero-allocation **Zig** cores, **Elixir/OTP** shells, machine-checked claims.
 
-Every number on this profile re-runs. Each project's README says how to run its checks.
+Each project's README says how to run its checks.
 
 ## Featured work
 
