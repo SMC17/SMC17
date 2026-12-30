@@ -21,4 +21,4 @@ Each project's README says how to run its checks.
 
 ## The rule
 
-No claim without an oracle. No oracle without a mutation check. No merge without all three. If a number here ever fails to reproduce, that is a bug. File it.
+No claim without an oracle. No oracle without a mutation check. No merge without all three. If a number here ever fails to reproduce, that is a bug.
