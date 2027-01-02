@@ -1,8 +1,6 @@
 # SMC17
 
-Systems programmer. Zero-allocation **Zig** cores, **Elixir/OTP** shells, machine-checked claims.
-
-Each project's README says how to run its checks.
+I build fast software for markets: exchange matching, market-data recovery, and time-series infrastructure.
 
 ## Featured work
 
